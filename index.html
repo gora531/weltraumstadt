@@ -1,13 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Weltraumstadt</title>
-<link rel="icon" href="data:,">
+<title>WELTRAUMSTADT</title>
+<meta name="description" content="Alles zur Weltraumstadt im LIVE: schau dir dein Haus in 3D an, lies alle Befehle nach und sieh, wer am höchsten gebaut hat.">
+<meta name="theme-color" content="#231a57">
+<meta property="og:title" content="WELTRAUMSTADT">
+<meta property="og:description" content="Dein Haus in 3D, die Top-Häuser und das Stadt-Wiki.">
+<meta property="og:image" content="https://gora531.github.io/weltraumstadt/bilder/vorschau.jpg">
+<link rel="icon" href="bilder/icon.png">
+<link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
 </head>
-<body>
-<script type="module" src="spiel.js"></script>
+<body data-tab="start">
+<section class="start" data-tab="start" aria-label="Start">
+  <picture class="panorama"><source media="(max-aspect-ratio: 1/1)" srcset="bilder/start_hoch.webp"><img src="bilder/start.webp" alt="Die Weltraumstadt am Abend, mit Hochhäusern, Riesenrad und einem großen Planeten am Himmel" loading="lazy"></picture>
+  <header class="schild gross"><span class="kette"></span><span class="ring"><img src="bilder/bruno_kopf.webp" alt="Kapitän Bruno" width="64" height="64"></span><div><h1>WELTRAUMSTADT</h1><p>Jeder baut sein Haus im LIVE</p></div></header>
+  <nav class="wegweiser" aria-label="Wohin möchtest du?">
+    <a class="pfeil" href="#/stadt"><span><i data-s="haus"></i><span><b>Stadt-Seite</b><small>Dein Haus in 3D ansehen</small></span></span></a>
+    <a class="pfeil links" href="#/wiki"><span><i data-s="buch"></i><span><b>Stadt-Wiki</b><small>Alle Befehle, Stufen und Tipps</small></span></span></a>
+    <a class="pfeil blau" id="wDiscord" hidden target="_blank" rel="noopener"><span><i data-s="leute"></i><span><b>Discord beitreten</b><small>Triff die anderen Bewohner</small></span></span></a>
+    <a class="pfeil" href="#/top"><span><i data-s="pokal"></i><span><b>Top-Häuser</b><small>Wer hat am höchsten gebaut?</small></span></span></a>
+    <a class="pfeil links rot" data-live target="_blank" rel="noopener"><span><i data-s="live"></i><span><b>Bruno im LIVE</b><small>Schreib HAUS und leg los</small></span></span></a>
+  </nav>
+  <div class="grund"><p>Gezeigt werden nur Anzeigename und Spielstand.</p></div>
+</section>
+
+<div class="wrap">
+  <header class="kopf" data-tab="stadt top geschenke wiki"><a class="schild klein" href="#/"><span class="ring"><img src="bilder/bruno_kopf.webp" alt="" width="34" height="34"></span><b>WELTRAUMSTADT</b></a><a class="liveknopf" data-live target="_blank" rel="noopener"><i data-s="live"></i><span>Zum LIVE</span></a></header>
+  <nav class="navi" data-tab="stadt top geschenke wiki" aria-label="Bereiche">
+    <a href="#/stadt" data-ziel="stadt"><i data-s="haus"></i>Stadt</a><a href="#/top" data-ziel="top"><i data-s="pokal"></i>Top-Häuser</a><a href="#/geschenke" data-ziel="geschenke"><i data-s="geschenk"></i>Geschenke</a><a href="#/wiki" data-ziel="wiki"><i data-s="buch"></i>Wiki</a>
+  </nav>
+
+  <section class="suche" role="search" data-tab="stadt">
+    <h2>Wie heißt du im LIVE?</h2>
+    <form class="brett" id="suchform"><label for="q" class="weg">Dein Name</label><input id="q" type="search" placeholder="Dein Name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40"><button class="knopf">Suchen</button></form>
+    <div class="treffer" id="treffer" hidden></div>
+  </section>
+  <section class="buehne" id="buehne" data-tab="stadt" hidden>
+    <canvas id="haus3d" aria-label="Dein Haus in 3D"></canvas>
+    <div class="namenschild"><b id="hName"></b><small id="hUnter"></small></div>
+    <span class="tipp">Ziehen dreht, zwei Finger zoomen</span>
+    <div class="laden"><div><span class="dreher"></span>Dein Haus wird gebaut</div></div>
+    <div class="leiste"><div><button class="rund" id="bGanz" aria-label="Ganzes Haus"><i data-s="haus"></i></button><button class="rund" id="bGarten" aria-label="Garten"><i data-s="baum"></i></button></div><div><button class="rund" id="bZeit" aria-label="Tag oder Nacht"><i data-s="mond"></i></button><button class="rund" id="bTeilen" aria-label="Link teilen"><i data-s="teilen"></i></button></div></div>
+  </section>
+  <section class="tafel" id="info" data-tab="stadt" hidden></section>
+  <section class="papier" id="neuhier" data-tab="stadt">
+    <h2>Noch kein Haus?</h2>
+    <p>Komm ins LIVE und schreib <kbd>HAUS</kbd> in den Chat. Kurz danach landet dein Haus in der Stadt, und du findest es hier wieder.</p>
+    <p><a class="knopf rot" data-live target="_blank" rel="noopener">Zum LIVE von Bruno</a></p>
+    <p>Wie es danach weitergeht, steht im Wiki unter <a href="#/wiki/start">Erste Schritte</a>.</p>
+  </section>
+
+  <section class="buehne breit" data-tab="top" id="podest">
+    <canvas id="top3d" aria-label="Die drei höchsten Häuser"></canvas>
+    <div class="namenschild"><b>TOP 3 HÄUSER</b><small>die am weitesten ausgebauten</small></div>
+    <div class="laden"><div><span class="dreher"></span>Die Häuser landen gleich</div></div>
+  </section>
+  <div class="podnamen" data-tab="top" id="podnamen"></div>
+  <section class="tafel" data-tab="top"><h2>Ranglisten</h2><div class="reiter" id="rReiter" role="tablist"></div><div class="liste" id="rListe"></div></section>
+
+  <section class="tafel" data-tab="geschenke" id="gListe"><h2>Was macht welches Geschenk?</h2><div class="reiter" id="gReiter" role="tablist"></div><p class="satz" id="gSatz"></p><div class="karten" id="gKarten"></div><p class="fussnote">Geschenke sind freiwillig und erst ab 18. Dein Haus wächst auch ganz ohne, mit Mitschreiben und Zuschauen.</p></section>
+  <section data-tab="geschenke" id="gDetail" hidden></section>
+
+  <section data-tab="wiki" id="wiki"></section>
+
+  <footer class="fuss" data-tab="stadt top geschenke"><span class="stand" id="stand"></span><p>Gezeigt werden nur Anzeigename und Spielstand. Wenn du hier nicht stehen möchtest, schreib <kbd>!AUSTRAGEN</kbd> in den Chat.</p></footer>
+</div>
+<script type="module" src="seite.js"></script>
 </body>
 </html>
